@@ -1,0 +1,133 @@
+@baseUrl = http://localhost:3000/v1
+
+### Equipments: list, filter and pagination
+GET {{baseUrl}}/equipments?type=laptop&status=available&page=1&limit=10
+
+### Equipments: search by name
+GET {{baseUrl}}/equipments/search?q=canon
+
+### Equipments: get one
+GET {{baseUrl}}/equipments/1
+
+### Equipments: create
+POST {{baseUrl}}/equipments
+Content-Type: application/json
+
+{
+  "name": "Webcam C920",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 150,
+  "year": 2566
+}
+
+### Equipments: invalid payload (price above maximum)
+POST {{baseUrl}}/equipments
+Content-Type: application/json
+
+{
+  "name": "Invalid Equipment",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 5001,
+  "year": 2566
+}
+
+### Equipments: patch
+PATCH {{baseUrl}}/equipments/1
+Content-Type: application/json
+
+{
+  "status": "borrowed"
+}
+
+### Equipments: delete
+DELETE {{baseUrl}}/equipments/10
+
+### Menus: list, filter and pagination
+GET {{baseUrl}}/menus?shop=ครัวลุงชัย&maxPrice=100&page=1&limit=10
+
+### Menus: search by name or shop
+GET {{baseUrl}}/menus/search?q=noodle
+
+### Menus: get one
+GET {{baseUrl}}/menus/1
+
+### Menus: create
+POST {{baseUrl}}/menus
+Content-Type: application/json
+
+{
+  "name": "Chicken Noodle Soup",
+  "shop": "เส้นสุข",
+  "category": "noodle",
+  "price": 65,
+  "spicyLevel": 2
+}
+
+### Menus: invalid payload (price below minimum)
+POST {{baseUrl}}/menus
+Content-Type: application/json
+
+{
+  "name": "Invalid Menu",
+  "shop": "Test Shop",
+  "category": "rice",
+  "price": 5,
+  "spicyLevel": 0
+}
+
+### Menus: patch
+PATCH {{baseUrl}}/menus/1
+Content-Type: application/json
+
+{
+  "price": 60
+}
+
+### Menus: delete
+DELETE {{baseUrl}}/menus/10
+
+### Bookings: list, filter and pagination
+GET {{baseUrl}}/bookings?room=R301&date=2026-12-11&page=1&limit=10
+
+### Bookings: search by booker
+GET {{baseUrl}}/bookings/search?q=anan
+
+### Bookings: get one
+GET {{baseUrl}}/bookings/1
+
+### Bookings: create
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R302",
+  "bookedBy": "Test User",
+  "date": "2026-12-16",
+  "startHour": 10,
+  "hours": 2
+}
+
+### Bookings: invalid payload (invalid date and startHour)
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R302",
+  "bookedBy": "Test User",
+  "date": "2026-02-30",
+  "startHour": 19,
+  "hours": 2
+}
+
+### Bookings: patch
+PATCH {{baseUrl}}/bookings/1
+Content-Type: application/json
+
+{
+  "hours": 3
+}
+
+### Bookings: delete
+DELETE {{baseUrl}}/bookings/10
